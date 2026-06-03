@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恋爱故事 - Yeah!</title>
+  <style>
+    :root {
+      --bg: #ffe6f0;
+      --panel: #ffffff;
+      --accent: #ff8ecf;
+      --accent-dark: #d83c6d;
+      --text: #4a2a4d;
+      --soft: #ffd9ea;
+      --border: #ffb1d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff0f7 0%, #ffe6f0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(206, 61, 113, 0.15);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 32px 16px;
+      border-bottom: 1px dashed rgba(255, 140, 207, 0.6);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      text-shadow: 0 2px 8px rgba(255, 142, 207, 0.4);
+    }
+
+    .hero p {
+      margin-top: 18px;
+      font-size: 1.4rem;
+      color: #7a4066;
+    }
+
+    .subtitle {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--soft);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      font-family: "Comic Sans MS", "Comic Sans", "Segoe Script", cursive;
+      box-shadow: 0 10px 24px rgba(255, 146, 207, 0.18);
+    }
+
+    .introduction {
+      margin-top: 28px;
+      display: grid;
+      gap: 18px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #5a2e4a;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 140, 207, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(210, 84, 152, 0.12);
+    }
+
+    .photo-board {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      margin-top: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      min-height: 200px;
+      background: linear-gradient(145deg, #ffe3f2 0%, #fff0f7 100%);
+      border: 1px solid rgba(255, 129, 197, 0.35);
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      color: #6e2f59;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.58), transparent 35%);
+      pointer-events: none;
+    }
+
+    .photo-card span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .upload-area {
+      margin-top: 24px;
+      padding: 28px;
+      border: 2px dashed #ff9ac7;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .upload-area:hover {
+      border-color: #ff6da1;
+      background: #fff0f6;
+    }
+
+    .upload-area input {
+      display: none;
+    }
+
+    .upload-area label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #ff97c7 0%, #ff6da1 100%);
+      color: #fff;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-top: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .upload-area label:hover {
+      transform: translateY(-2px);
+    }
+
+    .upload-area p {
+      color: #8b4f75;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #8f5c82;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Yeah!</h1>
+      <div class="subtitle">whc ❤️ hwx</div>
+      <p>欢迎来到我们的恋爱小天地，记录我们温暖又甜蜜的爱情故事。</p>
+    </section>
+
+    <section class="introduction">
+      <div class="card">
+        <h2>关于我们</h2>
+        <p>我们是两颗慢慢靠近的小心脏，从认识到相互陪伴，恋爱的每个瞬间都充满了可爱与暧昧。</p>
+      </div>
+      <div class="card">
+        <h2>我们的爱情日志</h2>
+        <p>从第一次约会到现在的每一次手牵手，我们都希望把甜甜的回忆留在这里，让更多人快速认识我们独特的幸福。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>爱情照片板块</h2>
+      <div class="photo-board">
+        <div class="photo-card"><span>第一次一起看电影</span></div>
+        <div class="photo-card"><span>傍晚手牵手散步</span></div>
+        <div class="photo-card"><span>甜蜜的下午茶时光</span></div>
+      </div>
+    </section>
+
+    <section class="card upload-area">
+      <h2>上传我们的甜蜜瞬间</h2>
+      <p>直接从电脑上传爱情照片，我们会把它们加入记忆板块。</p>
+      <label for="photo-upload">点击上传照片</label>
+      <input id="photo-upload" type="file" accept="image/*" />
+      <p>支持拖拽图片到这里，记录每一个甜蜜的时刻。</p>
+    </section>
+
+    <div class="footer">我们的主页，讲述专属于你们的恋爱故事。</div>
+  </div>
+</body>
+</html>
